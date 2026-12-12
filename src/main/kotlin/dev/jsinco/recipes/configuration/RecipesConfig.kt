@@ -8,7 +8,7 @@ import java.util.*
 class RecipesConfig : OkaeriConfig() {
 
     @Comment("The language to use when displaying messages and more")
-    var language: Locale = Locale.US
+    var language: Locale = Locale.CHINA
 
     @Comment("Migrate from the old BreweryX-Recipes-Addon?")
     var migrate: Boolean = true

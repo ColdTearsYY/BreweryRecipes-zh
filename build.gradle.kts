@@ -166,7 +166,7 @@ bukkit {
         register("breweryrecipes.override.view.fragments")
         register("breweryrecipes.override.view.notes")
     }
-    softDepend = listOf("BreweryX", "TheBrewingProject")
+    softDepend = listOf("BreweryX", "TheBrewingProject", "CraftEngine")
 }
 
 data class Bucket(

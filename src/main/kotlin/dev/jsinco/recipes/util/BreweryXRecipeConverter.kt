@@ -4,6 +4,7 @@ import com.dre.brewery.BIngredients
 import com.dre.brewery.BarrelWoodType
 import com.dre.brewery.Brew
 import com.dre.brewery.recipe.*
+import dev.jsinco.recipes.integration.CraftEngineItemNameResolver
 import dev.jsinco.recipes.recipe.BreweryRecipe
 import dev.jsinco.recipes.recipe.process.Ingredient
 import dev.jsinco.recipes.recipe.process.steps.AgeStep
@@ -65,7 +66,7 @@ object BreweryXRecipeConverter {
                 val displayName = when (it) {
                     is CustomItem -> it.name?.let(LegacyComponentSerializer.legacySection()::deserialize)
                     is SimpleItem -> it.material.itemTranslationKey?.let(Component::translatable)
-                    is PluginItem -> Component.text(it.itemId)
+                    is PluginItem -> CraftEngineItemNameResolver.displayName(it.itemId) ?: Component.text(it.itemId)
                     is CustomMatchAnyItem -> {
                         Component.text(if (it.names.isNullOrEmpty()) it.configId else it.names!!.last())
                     }

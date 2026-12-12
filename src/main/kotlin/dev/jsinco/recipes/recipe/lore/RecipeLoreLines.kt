@@ -110,7 +110,7 @@ object RecipeLoreLines {
 
     private fun ingredientName(ingredient: Ingredient): Component {
         if (!ingredient.key.startsWith("brewery:") || !BreweryRecipes.guiConfig.recipes.useGoodQualityName) {
-            return ingredient.displayName
+            return TranslationUtil.renderItemName(ingredient.displayName)
         }
         return BreweryRecipes.brewingIntegration.brewDisplayName(ingredient.key.substringAfterLast(':'), true)
             ?: ingredient.displayName
